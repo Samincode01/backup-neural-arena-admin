@@ -54,7 +54,7 @@ export function ContestCard({
 
       <div className="mt-[18px] flex flex-wrap gap-2.5">
         <Link
-          to={`/admin-contests/${contest.id}`}
+          to={`/contest/${contest.id}`}
           className="btn btn-primary btn-sm"
         >
           View Dashboard

@@ -1,16 +1,7 @@
 import { Link, useLocation } from "react-router";
-import {
-  getAdminContestId,
-  isSidebarRoute,
-} from "./sidebarRoutes";
+import { getContestId, isSidebarRoute } from "./sidebarRoutes";
 
-function Item({
-  to,
-  icon,
-  children,
-  onNavigate,
-  end = false,
-}) {
+function Item({ to, icon, children, onNavigate, end = false }) {
   const path = useLocation().pathname;
   const active = end
     ? path === to
@@ -19,25 +10,16 @@ function Item({
   return (
     <Link
       to={to}
-      className={`sidebar-item ${
-        active ? "active" : ""
-      }`}
+      className={`sidebar-item ${active ? "active" : ""}`}
       onClick={onNavigate}
     >
-      <span className="sidebar-icon">
-        {icon}
-      </span>
-
+      <span className="sidebar-icon">{icon}</span>
       {children}
     </Link>
   );
 }
 
-function SidebarPanel({
-  mobileOpen,
-  onMobileClose,
-  children,
-}) {
+function SidebarPanel({ mobileOpen, onMobileClose, children }) {
   return (
     <>
       {mobileOpen && (
@@ -51,11 +33,7 @@ function SidebarPanel({
 
       <div
         id="sidebar"
-        className={`show${
-          mobileOpen
-            ? " mobile-open"
-            : ""
-        }`}
+        className={`show${mobileOpen ? " mobile-open" : ""}`}
       >
         {children}
       </div>
@@ -63,35 +41,24 @@ function SidebarPanel({
   );
 }
 
-export function Sidebar({
-  mobileOpen = false,
-  onMobileClose,
-}) {
+export function Sidebar({ mobileOpen = false, onMobileClose }) {
   const path = useLocation().pathname;
 
   if (!isSidebarRoute(path)) {
     return null;
   }
 
-  const contestId = getAdminContestId(path);
+  const contestId = getContestId(path);
   const inContest = Boolean(contestId);
   const close = onMobileClose;
-  const dashboardTo = inContest
-    ? `/admin-contests/${contestId}`
-    : "/admin-dashboard";
 
   return (
-    <SidebarPanel
-      mobileOpen={mobileOpen}
-      onMobileClose={onMobileClose}
-    >
+    <SidebarPanel mobileOpen={mobileOpen} onMobileClose={onMobileClose}>
       <div className="sidebar-section">
-        <div className="sidebar-label">
-          Admin
-        </div>
+        <div className="sidebar-label">Admin</div>
 
         <Item
-          to={dashboardTo}
+          to={inContest ? `/contest/${contestId}` : "/dashboard"}
           icon="📊"
           onNavigate={close}
           end
@@ -99,19 +66,14 @@ export function Sidebar({
           Dashboard
         </Item>
 
-        <Item
-          to="/admin-contests"
-          icon="🏆"
-          onNavigate={close}
-          end
-        >
+        <Item to="/contest" icon="🏆" onNavigate={close} end>
           Contests
         </Item>
 
         {inContest && (
           <>
             <Item
-              to={`/admin-contests/${contestId}/users`}
+              to={`/contest/${contestId}/users`}
               icon="👥"
               onNavigate={close}
               end
@@ -120,7 +82,7 @@ export function Sidebar({
             </Item>
 
             <Item
-              to={`/admin-contests/${contestId}/payments`}
+              to={`/contest/${contestId}/payments`}
               icon="💳"
               onNavigate={close}
               end
@@ -129,7 +91,7 @@ export function Sidebar({
             </Item>
 
             <Item
-              to={`/admin-contests/${contestId}/leaderboard`}
+              to={`/contest/${contestId}/leaderboard`}
               icon="📈"
               onNavigate={close}
               end

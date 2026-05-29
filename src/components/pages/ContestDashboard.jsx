@@ -132,7 +132,7 @@ export default function ContestDashboard() {
         </p>
 
         <Link
-          to="/admin-contests"
+          to="/contest"
           className="btn btn-outline btn-sm mt-4"
         >
           ← Back to contests
@@ -156,7 +156,7 @@ export default function ContestDashboard() {
 
         <div className="flex gap-2.5">
           <Link
-            to="/admin-contests"
+            to="/contest"
             className="btn btn-outline"
           >
             ← All Contests
@@ -224,7 +224,7 @@ export default function ContestDashboard() {
             </div>
 
             <Link
-              to={`/admin-contests/${contestId}/users`}
+              to={`/contest/${contestId}/users`}
               className="btn btn-outline btn-sm"
             >
               View All

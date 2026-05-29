@@ -80,7 +80,7 @@ export default function Leaderboard() {
         </p>
 
         <Link
-          to="/admin-contests"
+          to="/contest"
           className="btn btn-outline btn-sm mt-4"
         >
           ← Back to contests

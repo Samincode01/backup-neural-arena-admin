@@ -1,10 +1,5 @@
-import PlaceholderPage from "./PlaceholderPage";
+import AdminDashboard from "../components/pages/AdminDashboard";
 
 export default function DashboardPage() {
-  return (
-    <PlaceholderPage
-      title="Dashboard"
-      subtitle="Student-friendly UI-only placeholder."
-    />
-  );
+  return <AdminDashboard />;
 }

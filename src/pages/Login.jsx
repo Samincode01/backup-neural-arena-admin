@@ -1,4 +1,13 @@
+import { useNavigate } from "react-router";
+
 export default function Login() {
+  const navigate = useNavigate();
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    navigate("/dashboard");
+  }
+
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -14,11 +23,7 @@ export default function Login() {
           </div>
         </div>
 
-        <form
-          onSubmit={(event) =>
-            event.preventDefault()
-          }
-        >
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="email">Email</label>
 

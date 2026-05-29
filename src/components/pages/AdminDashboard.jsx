@@ -45,7 +45,7 @@ export default function AdminDashboard() {
 
       <div className="mt-5 flex flex-wrap gap-2.5">
         <Link
-          to="/admin-contests"
+          to="/contest"
           className="btn btn-primary"
         >
           Manage Contests

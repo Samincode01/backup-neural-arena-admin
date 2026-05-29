@@ -1,18 +1,10 @@
-const SIDEBAR_ROUTES = new Set([
-  "/dashboard",
-  "/profile",
-  "/problem",
-  "/admin-dashboard",
-  "/admin-contests",
-]);
+const SIDEBAR_ROUTES = new Set(["/dashboard", "/contest"]);
 
-const CONTEST_ADMIN_PREFIX =
-  /^\/admin-contests\/\d+(\/dashboard|\/users|\/payments|\/leaderboard)?$/;
+const CONTEST_DETAIL =
+  /^\/contest\/\d+(\/users|\/payments|\/leaderboard)?$/;
 
-export function getAdminContestId(path) {
-  const match = path.match(
-    /^\/admin-contests\/(\d+)/,
-  );
+export function getContestId(path) {
+  const match = path.match(/^\/contest\/(\d+)/);
   return match?.[1] ?? null;
 }
 
@@ -21,5 +13,5 @@ export function isSidebarRoute(path) {
     return true;
   }
 
-  return CONTEST_ADMIN_PREFIX.test(path);
+  return CONTEST_DETAIL.test(path);
 }
