@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Demo platform users (judges and admins) for local development. Replace with API in production.",
+  "judges": [
+    {
+      "id": 1,
+      "name": "Dr. Rahman",
+      "specialty": "Computer Vision",
+      "email": "rahman@neuralarena.com"
+    },
+    {
+      "id": 2,
+      "name": "Prof. Lee",
+      "specialty": "NLP",
+      "email": "lee@neuralarena.com"
+    },
+    {
+      "id": 3,
+      "name": "Dr. Patel",
+      "specialty": "Robotics",
+      "email": "patel@neuralarena.com"
+    }
+  ],
+  "admins": [
+    {
+      "id": 1,
+      "name": "Platform Admin",
+      "role": "super_admin"
+    },
+    {
+      "id": 2,
+      "name": "Operations Admin",
+      "role": "admin"
+    }
+  ]
+}

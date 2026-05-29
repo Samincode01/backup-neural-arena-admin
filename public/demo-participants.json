@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "description": "Demo participant records for local development. Replace with API in production.",
+  "participants": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "track": "NLP",
+      "paymentStatus": "Completed",
+      "paymentMethod": "Bkash",
+      "contestId": 1,
+      "registeredAt": "2026-05-01",
+      "score": 9850,
+      "submissions": 42,
+      "lastSubmit": "2 mins ago"
+    },
+    {
+      "id": 2,
+      "name": "Alice Smith",
+      "email": "alice@example.com",
+      "track": "Vision",
+      "paymentStatus": "Pending",
+      "paymentMethod": "Nagad",
+      "contestId": 1,
+      "registeredAt": "2026-05-03",
+      "score": 9420,
+      "submissions": 37,
+      "lastSubmit": "5 mins ago"
+    },
+    {
+      "id": 3,
+      "name": "Rahul Khan",
+      "email": "rahul@example.com",
+      "track": "Robotics",
+      "paymentStatus": "Completed",
+      "paymentMethod": "Rocket",
+      "contestId": 1,
+      "registeredAt": "2026-05-05",
+      "score": 8970,
+      "submissions": 31,
+      "lastSubmit": "9 mins ago"
+    },
+    {
+      "id": 4,
+      "name": "Sara Ahmed",
+      "email": "sara@example.com",
+      "track": "NLP",
+      "paymentStatus": "Completed",
+      "paymentMethod": "Bkash",
+      "contestId": 2,
+      "registeredAt": "2026-05-10",
+      "score": 8120,
+      "submissions": 28,
+      "lastSubmit": "12 mins ago"
+    },
+    {
+      "id": 5,
+      "name": "Michael Chen",
+      "email": "michael@example.com",
+      "track": "CV",
+      "paymentStatus": "Pending",
+      "paymentMethod": "Nagad",
+      "contestId": 2,
+      "registeredAt": "2026-05-12"
+    }
+  ]
+}
