@@ -26,15 +26,7 @@ export default function AdminDashboard() {
 
         <div className="stat-card">
           <div className="stat-label">
-            Total Participants
-          </div>
-
-          <div className="stat-value">5</div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-label">
-            Revenue (BDT)
+            Total Revenue (BDT)
           </div>
 
           <div className="stat-value">
